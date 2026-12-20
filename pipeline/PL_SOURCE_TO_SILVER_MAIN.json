@@ -59,8 +59,11 @@
 							},
 							"userProperties": [],
 							"typeProperties": {
-								"variableName": "",
-								"value": ""
+								"variableName": "table_id",
+								"value": {
+									"value": "@item().table_id",
+									"type": "Expression"
+								}
 							}
 						}
 					]
@@ -74,8 +77,8 @@
 			}
 		},
 		"variables": {
-			"test": {
-				"type": "String"
+			"table_id": {
+				"type": "Integer"
 			}
 		},
 		"annotations": []
