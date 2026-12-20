@@ -48,7 +48,7 @@
 				}
 			},
 			{
-				"name": "Source to Silver Ingestion",
+				"name": "Source to Landing Ingestion",
 				"type": "Copy",
 				"dependsOn": [
 					{
