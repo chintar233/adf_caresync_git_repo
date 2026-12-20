@@ -78,7 +78,7 @@
 		},
 		"variables": {
 			"test": {
-				"type": "Array"
+				"type": "String"
 			}
 		},
 		"annotations": []
