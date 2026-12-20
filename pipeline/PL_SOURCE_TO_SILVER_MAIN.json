@@ -50,7 +50,7 @@
 					},
 					"activities": [
 						{
-							"name": "Set variable1",
+							"name": "Table Id",
 							"type": "SetVariable",
 							"dependsOn": [],
 							"policy": {
