@@ -187,12 +187,8 @@
 							"value": "@variables('start_time')",
 							"type": "Expression"
 						},
-						"source_system": {
-							"value": "@activity('Read Table Details').output.firstRow.source_system",
-							"type": "Expression"
-						},
 						"table_name": {
-							"value": "@activity('Read Table Details').output.firstRow.bronze_table_name",
+							"value": "@activity('Read Table Details').output.firstRow.silver_table_name",
 							"type": "Expression"
 						}
 					}
