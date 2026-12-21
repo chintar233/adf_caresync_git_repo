@@ -54,7 +54,7 @@
 							"type": "ExecutePipeline",
 							"dependsOn": [
 								{
-									"activity": "Audit Ingestion Start",
+									"activity": "Insert In Progress Status",
 									"dependencyConditions": [
 										"Succeeded"
 									]
@@ -79,7 +79,7 @@
 							}
 						},
 						{
-							"name": "Audit Ingestion Start",
+							"name": "Insert In Progress Status",
 							"type": "Script",
 							"dependsOn": [],
 							"policy": {
@@ -99,7 +99,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "insert into [ctrl].[audit_log] (adf_run_id, table_id, stage, status, start_time) values \n('a1',@{item()},'SOURCE_TO_SILVER','IN_PROGRESS',SYSUTCDATETIME())",
+											"value": "insert into [ctrl].[audit_log] (adf_run_id, table_id, stage, status, start_time) values \n(@{pipeline().parameters.adf_run_id},@{item().table_id},'SOURCE_TO_SILVER','IN_PROGRESS',SYSUTCDATETIME())",
 											"type": "Expression"
 										}
 									}
