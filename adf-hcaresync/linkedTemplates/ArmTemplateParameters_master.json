@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf-hcaresync"
+		},
+		"LS_ADLSGen2_properties_typeProperties_url": {
+			"value": "https://caresyncstrgaccnt.dfs.core.windows.net/"
+		},
+		"LS_AzureDatabricks_properties_typeProperties_existingClusterId": {
+			"value": "1220-032841-5u41nq2l"
+		},
+		"LS_AzureSqlDatabase_properties_typeProperties_server": {
+			"value": "care-sync-dbserver.database.windows.net"
+		},
+		"LS_AzureSqlDatabase_properties_typeProperties_database": {
+			"value": "sql-db-caresync"
+		},
+		"LS_AzureSqlDatabase_properties_typeProperties_userName": {
+			"value": "chintar233"
+		},
+		"LS_KeyVault_properties_typeProperties_baseUrl": {
+			"value": "https://hcare-key-vault.vault.azure.net/"
+		},
+		"LS_Postgres_properties_typeProperties_server": {
+			"value": "ep-shy-star-b9wu7qv5-pooler.c-7.eu-central-1.aws.neon.tech"
+		},
+		"LS_Postgres_properties_typeProperties_database": {
+			"value": "neondb"
+		},
+		"LS_Postgres_properties_typeProperties_username": {
+			"value": "neondb_owner"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}
