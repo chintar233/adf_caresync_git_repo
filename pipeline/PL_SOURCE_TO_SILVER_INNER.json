@@ -52,7 +52,7 @@
 				"type": "Copy",
 				"dependsOn": [
 					{
-						"activity": "Check Load Type",
+						"activity": "Fetch Load Type",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -184,6 +184,14 @@
 						"table_name": {
 							"value": "@activity('Read Table Details').output.firstRow.silver_table_name",
 							"type": "Expression"
+						},
+						"merge_keys": {
+							"value": "@coalesce(activity('Read Table Details').output.firstRow.merge_keys,'')",
+							"type": "Expression"
+						},
+						"load_type": {
+							"value": "@activity('Read Table Details').output.firstRow.load_type",
+							"type": "Expression"
 						}
 					}
 				},
@@ -229,7 +237,7 @@
 				}
 			},
 			{
-				"name": "Check Load Type",
+				"name": "Fetch Load Type",
 				"type": "IfCondition",
 				"dependsOn": [
 					{
@@ -302,6 +310,45 @@
 									"value": "@activity('Read watermark').output.firstRow.watermark_value",
 									"type": "Expression"
 								}
+							}
+						}
+					]
+				}
+			},
+			{
+				"name": "Checking Load Type and Update Watermark",
+				"type": "IfCondition",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"ifTrueActivities": [
+						{
+							"name": "Update Watermark",
+							"type": "Script",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"linkedServiceName": {
+								"referenceName": "LS_AzureSqlDatabase",
+								"type": "LinkedServiceReference"
+							},
+							"typeProperties": {
+								"scripts": [
+									{
+										"type": "Query",
+										"text": {
+											"value": "update ctrl.watermark set watermark_value=SYSUTCDATETIME()\nwhere table_id=@{pipeline().parameters.table_id}",
+											"type": "Expression"
+										}
+									}
+								],
+								"scriptBlockExecutionTimeout": "02:00:00"
 							}
 						}
 					]
