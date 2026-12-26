@@ -1,0 +1,12 @@
+{
+	"name": "adf-hcaresync",
+	"properties": {
+		"globalParameters": {
+			"email_recipient": {
+				"type": "string",
+				"value": "chintar233@gmail.com"
+			}
+		}
+	},
+	"location": "germanywestcentral"
+}
